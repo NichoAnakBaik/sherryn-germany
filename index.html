@@ -10,13 +10,12 @@
   <style>
     :root {
       --bg-gradient: linear-gradient(135deg, #fff5f8 0%, #fef9ec 50%, #f3f7ff 100%);
-      --card-bg: rgba(255, 255, 255, 0.88);
+      --card-bg: rgba(255, 255, 255, 0.9);
       --text-main: #2d2a32;
       --text-muted: #6e6a75;
       --accent-pink: #ff6b9d;
       --accent-pink-soft: #ffe3ed;
       --accent-yellow: #ffb703;
-      --accent-blue: #4ea8de;
       --shadow-soft: 0 18px 40px rgba(45, 42, 50, 0.08);
       --radius-lg: 28px;
       --radius-pill: 999px;
@@ -50,34 +49,16 @@
       opacity: 0.55;
       pointer-events: none;
     }
-    .blob-1 {
-      width: 280px;
-      height: 280px;
-      background: #ffd6e5;
-      top: -60px;
-      left: -60px;
-    }
-    .blob-2 {
-      width: 320px;
-      height: 320px;
-      background: #d8eaff;
-      bottom: -80px;
-      right: -80px;
-    }
-    .blob-3 {
-      width: 240px;
-      height: 240px;
-      background: #fff0c2;
-      top: 45%;
-      left: 60%;
-    }
+    .blob-1 { width: 280px; height: 280px; background: #ffd6e5; top: -60px; left: -60px; }
+    .blob-2 { width: 320px; height: 320px; background: #d8eaff; bottom: -80px; right: -80px; }
+    .blob-3 { width: 240px; height: 240px; background: #fff0c2; top: 45%; left: 60%; }
 
     .music-widget {
       position: fixed;
       top: 18px;
       left: 18px;
       z-index: 50;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(10px);
       border: 1.5px solid rgba(255, 107, 157, 0.25);
       border-radius: var(--radius-pill);
@@ -87,12 +68,7 @@
       gap: 10px;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
       cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
       user-select: none;
-    }
-    .music-widget:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 24px rgba(255, 107, 157, 0.16);
     }
     .music-bars {
       display: flex;
@@ -106,17 +82,12 @@
       height: 5px;
       background: var(--accent-pink);
       border-radius: 3px;
-      transition: height 0.2s ease;
     }
     .music-widget.playing .music-bars span {
       animation: bounceBar 0.8s infinite ease-in-out;
     }
-    .music-widget.playing .music-bars span:nth-child(2) {
-      animation-delay: 0.2s;
-    }
-    .music-widget.playing .music-bars span:nth-child(3) {
-      animation-delay: 0.4s;
-    }
+    .music-widget.playing .music-bars span:nth-child(2) { animation-delay: 0.2s; }
+    .music-widget.playing .music-bars span:nth-child(3) { animation-delay: 0.4s; }
     @keyframes bounceBar {
       0%, 100% { height: 4px; }
       50% { height: 14px; }
@@ -143,21 +114,13 @@
       box-shadow: var(--shadow-soft);
       text-align: center;
       display: none;
-      animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: fadeUp 0.45s ease forwards;
     }
-    .card.active {
-      display: block;
-    }
+    .card.active { display: block; }
 
     @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(22px) scale(0.98);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .badge {
@@ -172,23 +135,8 @@
       border-radius: var(--radius-pill);
       margin-bottom: 14px;
     }
-
-    .sub-tag {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-bottom: 18px;
-    }
-
-    .big-emoji {
-      font-size: 3.6rem;
-      margin: 8px 0 14px;
-      display: inline-block;
-      animation: floatEmoji 3s ease-in-out infinite;
-    }
-    @keyframes floatEmoji {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-7px); }
-    }
+    .sub-tag { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 18px; }
+    .big-emoji { font-size: 3.6rem; margin: 8px 0 14px; display: inline-block; }
 
     h1, h2 {
       font-family: 'Fredoka', sans-serif;
@@ -221,38 +169,13 @@
       border: none;
       border-radius: var(--radius-pill);
       cursor: pointer;
-      transition: all 0.22s ease;
-      box-shadow: 0 8px 20px rgba(45, 42, 50, 0.18);
+      transition: transform 0.2s ease, background 0.2s ease;
     }
-    .btn:hover {
-      transform: translateY(-2px) scale(1.02);
-      background: #1a181d;
-    }
-    .btn:active {
-      transform: scale(0.97);
-    }
-    .btn-pink {
-      background: var(--accent-pink);
-      box-shadow: 0 8px 20px rgba(255, 107, 157, 0.32);
-    }
-    .btn-pink:hover {
-      background: #f2558a;
-    }
-    .btn-outline {
-      background: #ffffff;
-      color: var(--text-main);
-      border: 2px solid #ece8f0;
-      box-shadow: none;
-    }
-    .btn-outline:hover {
-      background: #faf8fc;
-      border-color: var(--accent-pink);
-    }
-    .btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-      transform: none;
-    }
+    .btn:hover:not(:disabled) { transform: translateY(-2px); background: #1a181d; }
+    .btn-pink { background: var(--accent-pink); }
+    .btn-pink:hover:not(:disabled) { background: #f2558a; }
+    .btn-outline { background: #ffffff; color: var(--text-main); border: 2px solid #ece8f0; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
     .star-arena {
       position: relative;
@@ -269,26 +192,18 @@
       font-size: 2rem;
       cursor: pointer;
       user-select: none;
-      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
-      animation: twinkle 1.8s infinite alternate ease-in-out;
-    }
-    .star-item:hover {
-      transform: scale(1.25) rotate(12deg);
+      transition: transform 0.2s ease, opacity 0.2s ease;
     }
     .star-item.collected {
-      transform: scale(0) rotate(180deg);
+      transform: scale(0);
       opacity: 0;
       pointer-events: none;
-    }
-    @keyframes twinkle {
-      from { transform: scale(0.95); }
-      to { transform: scale(1.1); }
     }
     .star-counter {
       font-family: 'Fredoka', sans-serif;
       font-weight: 600;
       font-size: 1rem;
-      color: var(--accent-yellow);
+      color: #b78103;
       background: #fff8e1;
       display: inline-block;
       padding: 6px 16px;
@@ -307,13 +222,8 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      transition: transform 0.25s ease;
     }
-    .wish-icon {
-      font-size: 2.5rem;
-      margin-bottom: 10px;
-      display: inline-block;
-    }
+    .wish-icon { font-size: 2.5rem; margin-bottom: 10px; display: inline-block; }
     .wish-text {
       font-family: 'Fredoka', sans-serif;
       font-size: 1.12rem;
@@ -333,10 +243,6 @@
       margin: 24px auto;
       cursor: pointer;
       display: inline-block;
-      transition: transform 0.3s ease;
-    }
-    .envelope-wrapper:hover {
-      transform: scale(1.06) rotate(-2deg);
     }
     .envelope-card {
       width: 190px;
@@ -349,12 +255,8 @@
       justify-content: center;
       color: white;
       box-shadow: 0 14px 28px rgba(255, 107, 157, 0.35);
-      position: relative;
     }
-    .envelope-card span.icon {
-      font-size: 3rem;
-      margin-bottom: 4px;
-    }
+    .envelope-card span.icon { font-size: 3rem; margin-bottom: 4px; }
     .envelope-card span.tap-hint {
       font-size: 0.78rem;
       font-weight: 600;
@@ -370,7 +272,6 @@
       padding: 24px 20px;
       text-align: left;
       margin: 16px 0 22px;
-      box-shadow: inset 0 0 20px rgba(245, 232, 210, 0.35);
     }
     .letter-paper p {
       color: #3a3640;
@@ -402,12 +303,7 @@
       padding: 7px 14px;
       border-radius: var(--radius-pill);
     }
-    .footer-note {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-top: 14px;
-      margin-bottom: 0;
-    }
+    .footer-note { font-size: 0.8rem; color: var(--text-muted); margin-top: 14px; margin-bottom: 0; }
 
     .confetti {
       position: fixed;
@@ -419,14 +315,8 @@
       animation: fallConfetti 2.6s linear forwards;
     }
     @keyframes fallConfetti {
-      0% {
-        transform: translateY(-20px) rotate(0deg);
-        opacity: 1;
-      }
-      100% {
-        transform: translateY(105vh) rotate(720deg);
-        opacity: 0;
-      }
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
     }
   </style>
 </head>
@@ -436,8 +326,7 @@
   <div class="bg-blob blob-2"></div>
   <div class="bg-blob blob-3"></div>
 
-  <!-- Gunakan file lokal music.mp3 di repo GitHub yang sama dengan index.html -->
-  <audio id="bg-music" src="music.mp3" loop preload="auto"></audio>
+  <audio id="bg-music" src="./music.mp3" loop preload="auto"></audio>
 
   <div class="music-widget" id="music-toggle" title="Play / Pause Music">
     <div class="music-bars">
@@ -460,7 +349,7 @@
         Sebelum lanjut, lu harus main-main bentar di sini.<br />
         Ga susah kok. Tinggal tap-tap aja WKWK.
       </p>
-      <button class="btn btn-pink" onclick="startJourney()">okay, let's go →</button>
+      <button type="button" class="btn btn-pink" id="btn-start">okay, let's go →</button>
       <p class="footer-note">a little something made just for you</p>
     </section>
 
@@ -474,7 +363,7 @@
       <div>
         <div class="star-counter" id="star-counter">0 / 5 stars collected</div>
       </div>
-      <button class="btn" id="btn-to-step-3" disabled onclick="goToStep(3)">next surprise →</button>
+      <button type="button" class="btn" id="btn-to-step-3" disabled>next surprise →</button>
     </section>
 
     <section class="card" id="step-3">
@@ -488,8 +377,8 @@
         <p class="wish-text" id="wish-text">semoga banyak hal baik nunggu lu di sana</p>
       </div>
       <div class="wish-actions">
-        <button class="btn btn-outline" onclick="pickRandomWish()">another wish ✨</button>
-        <button class="btn btn-pink" onclick="goToStep(4)">i'm ready →</button>
+        <button type="button" class="btn btn-outline" id="btn-another-wish">another wish ✨</button>
+        <button type="button" class="btn btn-pink" id="btn-to-step-4">i'm ready →</button>
       </div>
     </section>
 
@@ -499,7 +388,7 @@
       <p>
         Kayaknya ada sesuatu yang dari tadi nunggu buat dibuka.
       </p>
-      <div class="envelope-wrapper" onclick="openEnvelope()">
+      <div class="envelope-wrapper" id="envelope-open">
         <div class="envelope-card">
           <span class="icon">💌</span>
           <span class="tap-hint">tap the envelope to open</span>
@@ -528,7 +417,7 @@
         </p>
         <p class="letter-sign">— from me, obviously ♡</p>
       </div>
-      <button class="btn btn-pink" onclick="finishExperience()">one last click ♡</button>
+      <button type="button" class="btn btn-pink" id="btn-finish">one last click ♡</button>
     </section>
 
     <section class="card" id="step-6">
@@ -546,119 +435,205 @@
         <span class="pill-tag">Germany era 🇩🇪</span>
         <span class="pill-tag">don't be a stranger</span>
       </div>
-      <button class="btn btn-outline" onclick="restartAll()">replay from start ↺</button>
+      <button type="button" class="btn btn-outline" id="btn-restart">replay from start ↺</button>
       <p class="footer-note">made with ♡, just for Sherryn</p>
     </section>
 
   </div>
 
   <script>
-    const audio = document.getElementById('bg-music');
-    const musicToggle = document.getElementById('music-toggle');
-    const musicStatus = document.getElementById('music-status');
-    let isPlaying = false;
+    (function () {
+      const audio = document.getElementById('bg-music');
+      const musicToggle = document.getElementById('music-toggle');
+      const musicStatus = document.getElementById('music-status');
+      let isPlaying = false;
 
-    function toggleMusic(forcePlay = false) {
-      if (forcePlay || !isPlaying) {
-        audio.play().then(() => {
-          isPlaying = true;
-          musicToggle.classList.add('playing');
-          musicStatus.textContent = 'music on 🎶';
-        }).catch(() => {
-          musicStatus.textContent = 'tap for music 🎵';
+      function goToStep(stepNumber) {
+        document.querySelectorAll('.card').forEach(function (card) {
+          card.classList.remove('active');
         });
-      } else {
-        audio.pause();
-        isPlaying = false;
-        musicToggle.classList.remove('playing');
-        musicStatus.textContent = 'music paused';
+        const target = document.getElementById('step-' + stepNumber);
+        if (target) {
+          target.classList.add('active');
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
-    }
 
-    musicToggle.addEventListener('click', () => toggleMusic(false));
-
-    function startJourney() {
-      toggleMusic(true);
-      goToStep(2);
-      initStars();
-    }
-
-    function goToStep(stepNumber) {
-      document.querySelectorAll('.card').forEach(card => card.classList.remove('active'));
-      const target = document.getElementById(`step-${stepNumber}`);
-      if (target) {
-        target.classList.add('active');
+      function playAudioSafe() {
+        if (!audio) return;
+        const playPromise = audio.play();
+        if (playPromise && typeof playPromise.then === 'function') {
+          playPromise.then(function () {
+            isPlaying = true;
+            musicToggle.classList.add('playing');
+            musicStatus.textContent = 'music on 🎶';
+          }).catch(function () {
+            isPlaying = false;
+            musicToggle.classList.remove('playing');
+            musicStatus.textContent = 'check music.mp3 🎵';
+          });
+        }
       }
-    }
 
-    let collectedStars = 0;
-    const totalStars = 5;
+      function toggleMusic() {
+        if (!audio) return;
+        if (!isPlaying) {
+          playAudioSafe();
+        } else {
+          audio.pause();
+          isPlaying = false;
+          musicToggle.classList.remove('playing');
+          musicStatus.textContent = 'music paused';
+        }
+      }
 
-    function initStars() {
-      const arena = document.getElementById('star-arena');
-      const counter = document.getElementById('star-counter');
-      const nextBtn = document.getElementById('btn-to-step-3');
+      if (audio) {
+        audio.addEventListener('error', function () {
+          isPlaying = false;
+          musicToggle.classList.remove('playing');
+          musicStatus.textContent = 'no music.mp3 found';
+        });
+      }
 
-      arena.innerHTML = '';
-      collectedStars = 0;
-      counter.textContent = `0 / ${totalStars} stars collected`;
-      nextBtn.disabled = true;
+      if (musicToggle) {
+        musicToggle.addEventListener('click', toggleMusic);
+      }
 
-      const positions = [
-        { top: '16%', left: '15%' },
-        { top: '22%', left: '72%' },
-        { top: '52%', left: '44%' },
-        { top: '68%', left: '18%' },
-        { top: '65%', left: '76%' }
+      let collectedStars = 0;
+      const totalStars = 5;
+
+      function initStars() {
+        const arena = document.getElementById('star-arena');
+        const counter = document.getElementById('star-counter');
+        const nextBtn = document.getElementById('btn-to-step-3');
+        if (!arena || !counter || !nextBtn) return;
+
+        arena.innerHTML = '';
+        collectedStars = 0;
+        counter.textContent = '0 / ' + totalStars + ' stars collected';
+        nextBtn.disabled = true;
+
+        const positions = [
+          { top: '16%', left: '15%' },
+          { top: '22%', left: '72%' },
+          { top: '52%', left: '44%' },
+          { top: '68%', left: '18%' },
+          { top: '65%', left: '76%' }
+        ];
+        const starIcons = ['⭐', '🌟', '✨', '💫', '⭐'];
+
+        positions.forEach(function (pos, idx) {
+          const star = document.createElement('div');
+          star.className = 'star-item';
+          star.textContent = starIcons[idx];
+          star.style.top = pos.top;
+          star.style.left = pos.left;
+
+          star.addEventListener('click', function () {
+            if (star.classList.contains('collected')) return;
+            star.classList.add('collected');
+            collectedStars++;
+            counter.textContent = collectedStars + ' / ' + totalStars + ' stars collected';
+
+            if (collectedStars >= totalStars) {
+              counter.textContent = '5 / 5 stars collected ✨ yay!';
+              nextBtn.disabled = false;
+              launchConfetti(25);
+            }
+          });
+
+          arena.appendChild(star);
+        });
+      }
+
+      const wishes = [
+        { icon: '🌷', text: 'semoga banyak hal baik nunggu lu di sana' },
+        { icon: '📚', text: 'kuliah & belajarnya dilancarin terus, anti pusing-pusing club!' },
+        { icon: '🥨', text: 'semoga cepet betah sama makanan & suasana baru di Jerman' },
+        { icon: '🤝', text: 'dikelilingi temen-temen yang tulus, asik, dan selalu support lu' },
+        { icon: '🧥', text: 'jangan sampe kedinginan di sana, stay warm & sehat selalu!' },
+        { icon: '🚆', text: 'urusan transportasi, dokumen, dan administrasi di sana selalu mulus' },
+        { icon: '💡', text: 'makin pinter, makin keren, dan semua target studi lu tercapai' },
+        { icon: '💸', text: 'rejeki lancar terus biar bisa jajan enak & jalan-jalan keliling Eropa' },
+        { icon: '🌤️', text: 'kalau lagi capek atau homesick, semoga selalu ada hal kecil yang bikin lu senyum' },
+        { icon: '🇩🇪', text: 'bahasa Jermannya makin lancar jaya, ga kagok lagi pas ngobrol!' },
+        { icon: '☕', text: 'ketemu spot nongkrong & kopi favorit buat nemenin nugas' },
+        { icon: '🧭', text: 'setiap langkah dan keputusan lu di perantauan selalu dimudahin' },
+        { icon: '😴', text: 'tidur tetep cukup meski jadwal kuliah dan tugas lagi padet-padetnya' },
+        { icon: '📸', text: 'banyak momen seru yang layak diabadikan (dan diceritain ke gua!)' },
+        { icon: '🛡️', text: 'selalu dalam lindungan dan aman ke mana pun lu pergi' },
+        { icon: '🎯', text: 'semua mimpi yang udah lu susun dari lama pelan-pelan jadi nyata' },
+        { icon: '🍀', text: 'keberuntungan selalu nempel sama lu di saat-saat paling dibutuhin' },
+        { icon: '💪', text: 'mental makin kuat, makin mandiri, tapi tetep jadi Sherryn yang asik' },
+        { icon: '✈️', text: 'perjalanan berangkatnya aman, nyaman, dan ga ada drama bagasi' },
+        { icon: '🌈', text: 'hari-hari beratnya cepet lewat, hari-hari bahagianya awet terus' },
+        { icon: '📱', text: 'sinyal dan kuota selalu aman biar ga ilang kabar dari gua WKWK' },
+        { icon: '🎓', text: 'lulus tepat waktu dengan hasil yang bikin lu bangga sama diri sendiri' },
+        { icon: '🍫', text: 'selalu nemu cokelat atau snack enak pas lagi butuh moodbooster' },
+        { icon: '✨', text: 'new chapter, new energy, best version of you!' },
+        { icon: '🫶', text: 'inget selalu ada bestie di sini yang doain kesuksesan lu dari jauh' }
       ];
 
-      const starIcons = ['⭐', '🌟', '✨', '💫', '⭐'];
+      let lastWishIndex = 0;
 
-      positions.forEach((pos, idx) => {
-        const star = document.createElement('div');
-        star.className = 'star-item';
-        star.textContent = starIcons[idx];
-        star.style.top = pos.top;
-        star.style.left = pos.left;
-        star.style.animationDelay = `${idx * 0.25}s`;
+      function pickRandomWish() {
+        let randomIndex;
+        do {
+          randomIndex = Math.floor(Math.random() * wishes.length);
+        } while (randomIndex === lastWishIndex && wishes.length > 1);
 
-        star.addEventListener('click', () => {
-          if (star.classList.contains('collected')) return;
-          star.classList.add('collected');
-          collectedStars++;
-          counter.textContent = `${collectedStars} / ${totalStars} stars collected`;
+        lastWishIndex = randomIndex;
+        const wishIcon = document.getElementById('wish-icon');
+        const wishText = document.getElementById('wish-text');
+        if (wishIcon && wishText) {
+          wishIcon.textContent = wishes[randomIndex].icon;
+          wishText.textContent = wishes[randomIndex].text;
+        }
+      }
 
-          if (collectedStars >= totalStars) {
-            counter.textContent = `5 / 5 stars collected ✨ yay!`;
-            nextBtn.disabled = false;
-            launchConfetti(25);
-          }
-        });
+      function launchConfetti(count) {
+        const colors = ['#ff6b9d', '#ffb703', '#4ea8de', '#80ed99', '#c77dff'];
+        for (let i = 0; i < count; i++) {
+          const conf = document.createElement('div');
+          conf.className = 'confetti';
+          conf.style.left = (Math.random() * 100) + 'vw';
+          conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+          conf.style.animationDuration = (1.8 + Math.random() * 1.4) + 's';
+          document.body.appendChild(conf);
+          setTimeout(function () { conf.remove(); }, 3200);
+        }
+      }
 
-        arena.appendChild(star);
+      document.getElementById('btn-start').addEventListener('click', function () {
+        playAudioSafe();
+        goToStep(2);
+        initStars();
       });
-    }
 
-    const wishes = [
-      { icon: '🌷', text: 'semoga banyak hal baik nunggu lu di sana' },
-      { icon: '📚', text: 'kuliah & belajarnya dilancarin terus, anti pusing-pusing club!' },
-      { icon: '🥨', text: 'semoga cepet betah sama makanan & suasana baru di Jerman' },
-      { icon: '🤝', text: 'dikelilingi temen-temen yang tulus, asik, dan selalu support lu' },
-      { icon: '🧥', text: 'jangan sampe kedinginan di sana, stay warm & sehat selalu!' },
-      { icon: '🚆', text: 'urusan transportasi, dokumen, dan administrasi di sana selalu mulus' },
-      { icon: '💡', text: 'makin pinter, makin keren, dan semua target studi lu tercapai' },
-      { icon: '💸', text: 'rejeki lancar terus biar bisa jajan enak & jalan-jalan keliling Eropa' },
-      { icon: '🌤️', text: 'kalau lagi capek atau homesick, semoga selalu ada hal kecil yang bikin lu senyum' },
-      { icon: '🇩🇪', text: 'bahasa Jermannya makin lancar jaya, ga kagok lagi pas ngobrol!' },
-      { icon: '☕', text: 'ketemu spot nongkrong & kopi favorit buat nemenin nugas' },
-      { icon: '🧭', text: 'setiap langkah dan keputusan lu di perantauan selalu dimudahin' },
-      { icon: '😴', text: 'tidur tetep cukup meski jadwal kuliah dan tugas lagi padet-padetnya' },
-      { icon: '📸', text: 'banyak momen seru yang layak diabadikan (dan diceritain ke gua!)' },
-      { icon: '🛡️', text: 'selalu dalam lindungan dan aman ke mana pun lu pergi' },
-      { icon: '🎯', text: 'semua mimpi yang udah lu susun dari lama pelan-pelan jadi nyata' },
-      { icon: '🍀', text: 'keberuntungan selalu nempel sama lu di saat-saat paling dibutuhin' },
-      { icon: '💪', text: 'mental makin kuat, makin mandiri, tapi tetep jadi Sherryn yang asik' },
-      { icon: '✈️', text: 'perjalanan berangkatnya aman, nyaman, dan ga ada drama bagasi' },
-      { icon: '🌈', text: 'hari-hari beratnya cepet lewat, hari-hari bahagianya awet terus' },
-      { icon: '📱', text: 'sinyal dan kuota selalu aman biar ga ilang kabar dari gua WKWK' },
-      { icon: '🎓', text: 'lulus tepat waktu dengan hasil yang bikin lu bangga sama diri sendir
+      document.getElementById('btn-to-step-3').addEventListener('click', function () {
+        goToStep(3);
+      });
+
+      document.getElementById('btn-another-wish').addEventListener('click', pickRandomWish);
+
+      document.getElementById('btn-to-step-4').addEventListener('click', function () {
+        goToStep(4);
+      });
+
+      document.getElementById('envelope-open').addEventListener('click', function () {
+        launchConfetti(35);
+        goToStep(5);
+      });
+
+      document.getElementById('btn-finish').addEventListener('click', function () {
+        launchConfetti(50);
+        goToStep(6);
+      });
+
+      document.getElementById('btn-restart').addEventListener('click', function () {
+        goToStep(1);
+      });
+    })();
+  </script>
+</body>
+</html>

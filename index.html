@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>A Little Surprise for Sherryn ♡</title>
+<meta name="claude:search" content="A small interactive farewell gift page for a friend moving to Germany. The visitor catches drifting stars in a night sky, sends wishes on paper planes, opens an animated envelope to read a letter, and ends on a passport stamp. Night-flight theme with a boarding pass, deep blue sky, pink and gold accents." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet" />
+<style>
+/* Night flight: deep sky everywhere, warm paper cards, pink + gold accents */
+:root{--sky:#151a3f;--sky2:#262d66;--paper:#fffaf3;--ink:#2a2638;--muted:#6f6a7c;--pink:#ff6f9f;--pink2:#ffe1ec;--gold:#ffc94d;--line:#efe6d8;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{min-height:100%}
+body{font:16px/1.6 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:radial-gradient(120% 80% at 50% 0%,var(--sky2) 0%,var(--sky) 60%,#0d1030 100%) fixed;overflow-x:clip;display:flex;flex-direction:column;align-items:center;padding:28px 16px 48px}
+h1,h2{font-family:Fredoka,sans-serif;font-weight:700;line-height:1.1;color:var(--ink)}
+h1{font-size:clamp(32px,8vw,42px)}h2{font-size:clamp(26px,6.5vw,32px)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#sky{position:fixed;inset:0;z-index:0;pointer-events:none}
+#sky i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:tw 3s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.2}50%{opacity:.9}}
+.moon{position:fixed;bottom:-50px;left:-50px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff6dc,#ffd98a 60%,#f2b84b);box-shadow:0 0 80px 20px rgba(255,201,77,.25);z-index:0;opacity:.9}
+</style>
+<div id="sky"></div>
+<div class="moon"></div>
+
+<style>
+.wrap{position:relative;z-index:10;width:100%;max-width:460px}
+.route{display:flex;align-items:center;gap:8px;color:rgba(255,255,255,.75);font:600 13px Fredoka,sans-serif;margin-bottom:14px}
+.track{position:relative;flex:1;height:2px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.45) 0 6px,transparent 6px 12px)}
+.plane{position:absolute;top:50%;left:0;transform:translate(-50%,-55%);font-size:20px;transition:left .7s cubic-bezier(.5,1.4,.5,1)}
+.card{display:none;position:relative;background:var(--paper);border-radius:28px;padding:34px 24px 28px;text-align:center;box-shadow:0 30px 60px rgba(5,8,30,.45)}
+.card.on{display:block;animation:up .5s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes up{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+.tag{display:inline-block;background:var(--pink2);color:#d94d7f;font:600 13px Fredoka,sans-serif;padding:5px 14px;border-radius:999px;margin-bottom:14px}
+.card p{color:var(--muted);margin:12px 0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 28px;border:0;border-radius:999px;background:var(--ink);color:#fff;font:600 17px Fredoka,sans-serif;transition:transform .2s,opacity .2s,box-shadow .2s}
+.btn:hover:not(:disabled){transform:translateY(-2px)}
+.btn.pink{background:var(--pink);box-shadow:0 10px 22px rgba(255,111,159,.4)}
+.btn.ghost{background:#fff;color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.note{font-size:13px;color:var(--muted);margin-top:16px}
+</style>
+<main class="wrap">
+  <div class="route" aria-hidden="true"><span>JKT</span><div class="track"><span class="plane" id="plane" style="left:6%">✈️</span></div><span>DE 🇩🇪</span></div>
+
+  <style>
+  .pass{display:grid;grid-template-columns:minmax(0,1fr) 92px;background:#fff;border-radius:18px;margin:18px 0 22px;text-align:left;box-shadow:0 8px 20px rgba(42,38,56,.08);overflow:hidden}
+  .pass .main{padding:16px 16px 14px;border-right:2px dashed var(--line)}
+  .pass .stub{padding:16px 12px;background:var(--pink);color:#fff;display:flex;flex-direction:column;justify-content:space-between}
+  .pass small{display:block;font-size:11px;color:var(--muted);font-weight:600}
+  .pass .stub small{color:rgba(255,255,255,.8)}
+  .pass b{font:700 15px Fredoka,sans-serif}
+  .fromto{display:flex;align-items:center;justify-content:space-between;margin:6px 0 12px}
+  .fromto b{font-size:28px;line-height:1}
+  .fromto span{color:var(--pink);font-size:18px}
+  .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .bear{font-size:64px;line-height:1;display:inline-block;animation:bob 2.6s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(-8px) rotate(-4deg)}}
+  </style>
+  <section class="card on" id="s1">
+    <div class="bear">🧸</div><br>
+    <span class="tag" style="margin-top:10px">psst... Sherryn!</span>
+    <h1>you have a surprise</h1>
+    <div class="pass" aria-label="Boarding pass">
+      <div class="main">
+        <small>Passenger</small><b>SHERRYN</b>
+        <div class="fromto"><b>JKT</b><span>- - ✈ - -</span><b>DE</b></div>
+        <div class="row"><div><small>Flight</small><b>SR♡01</b></div><div><small>Class</small><b>Bestie</b></div><div><small>Seat</small><b>1A</b></div></div>
+      </div>
+      <div class="stub"><div><small>Gate</small><b>♡</b></div><div><small>Boarding</small><b>now</b></div></div>
+    </div>
+    <p>Sebelum lanjut, lu harus main-main bentar di sini.<br>Ga susah kok. Tinggal tap-tap aja WKWK.</p>
+    <button type="button" class="btn pink" id="go1">okay, let's go →</button>
+    <p class="note">a little something made just for you</p>
+  </section>
+
+  <style>
+  .arena{position:relative;height:260px;margin:4px 0 16px;border-radius:22px;overflow:hidden;background:radial-gradient(90% 90% at 50% 100%,#3a3f8a,#161a44)}
+  .arena .dot{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.5}
+  .star{position:absolute;width:56px;height:56px;margin:-28px;border:0;background:none;font-size:34px;line-height:56px;filter:drop-shadow(0 0 10px rgba(255,201,77,.8));animation:drift var(--d) ease-in-out infinite alternate}
+  @keyframes drift{to{transform:translate(var(--x),var(--y)) rotate(18deg)}}
+  .star.got{animation:none;transform:scale(0);opacity:0;transition:transform .3s,opacity .3s;pointer-events:none}
+  .spark{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--gold);pointer-events:none;animation:spark .6s ease-out forwards}
+  @keyframes spark{to{transform:translate(var(--x),var(--y)) scale(0);opacity:0}}
+  .slots{display:flex;justify-content:center;gap:8px;margin-bottom:8px}
+  .slots span{font-size:24px;filter:grayscale(1);opacity:.3;transition:.3s}
+  .slots span.on{filter:none;opacity:1;transform:scale(1.2)}
+  .count{font:600 14px Fredoka,sans-serif;color:#b78103;margin-bottom:18px}
+  </style>
+  <section class="card" id="s2">
+    <span class="tag">little game 01</span>
+    <h2>catch the stars ✨</h2>
+    <p>Tap 5 bintang yang bertebaran buat ngumpulin sedikit keberuntungan sebelum berangkat ke Jerman!</p>
+    <div class="arena" id="arena"></div>
+    <div class="slots" id="slots"></div>
+    <div class="count" id="count">0 / 5 stars collected</div>
+    <button type="button" class="btn" id="go2" disabled>next surprise →</button>
+  </section>
+
+  <style>
+  .wish{position:relative;min-height:170px;margin:4px 0 14px;padding:26px 20px;border-radius:22px;background:linear-gradient(160deg,#fff0f5,#fff8e6);border:2px solid var(--pink2);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+  .wish .ic{font-size:44px;margin-bottom:8px}
+  .wish .tx{font:500 19px/1.4 Fredoka,sans-serif;color:var(--ink);margin:0;max-width:30ch}
+  .wish.out .ic,.wish.out .tx{animation:fly .55s ease-in forwards}
+  .wish.in .ic,.wish.in .tx{animation:land .45s ease-out both}
+  @keyframes fly{to{transform:translate(160px,-120px) rotate(-20deg) scale(.4);opacity:0}}
+  @keyframes land{from{transform:translateY(16px);opacity:0}}
+  .paper{position:absolute;left:20%;bottom:20%;font-size:28px;pointer-events:none;animation:plane 1s ease-in forwards}
+  @keyframes plane{to{transform:translate(260px,-220px) rotate(-15deg);opacity:0}}
+  .sent{font:600 14px Fredoka,sans-serif;color:#d94d7f;margin-bottom:16px}
+  .acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+  </style>
+  <section class="card" id="s3">
+    <span class="tag">little game 02</span>
+    <h2>send a little wish ♡</h2>
+    <p>Tap tombolnya buat ngirim doa-doa baik ke perjalanan baru lu.</p>
+    <div class="wish" id="wish"><div class="ic" id="wic">🌷</div><p class="tx" id="wtx">semoga banyak hal baik nunggu lu di sana</p></div>
+    <div class="sent" id="sent">0 wishes sent ✈</div>
+    <div class="acts">
+      <button type="button" class="btn ghost" id="more">send a wish ✨</button>
+      <button type="button" class="btn pink" id="go3">i'm ready →</button>
+    </div>
+  </section>
+
+  <style>
+  .env{position:relative;width:230px;height:150px;margin:34px auto 18px;border:0;background:none;perspective:700px}
+  .env .back{position:absolute;inset:0;border-radius:14px;background:#ff5d93}
+  .env .letter{position:absolute;left:14px;right:14px;top:14px;height:120px;border-radius:8px;background:var(--paper);transition:transform .7s .35s cubic-bezier(.3,1.3,.5,1);display:flex;align-items:flex-start;justify-content:center;padding-top:12px;font:700 22px Caveat,cursive;color:var(--pink)}
+  .env .front{position:absolute;inset:0;border-radius:14px;background:linear-gradient(to top right,#ff7fa9 50%,transparent 50.5%) left/50% 100% no-repeat,linear-gradient(to top left,#ff7fa9 50%,transparent 50.5%) right/50% 100% no-repeat;z-index:2}
+  .env .flap{position:absolute;left:0;right:0;top:0;height:90px;background:#ff8fb4;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .5s;z-index:3}
+  .env .seal{position:absolute;left:50%;top:66px;transform:translate(-50%,-50%);z-index:4;width:44px;height:44px;border-radius:50%;background:var(--gold);display:grid;place-items:center;font-size:20px;box-shadow:0 4px 10px rgba(0,0,0,.15);transition:opacity .3s}
+  .env:not(.open){animation:wiggle 2.4s ease-in-out infinite}
+  @keyframes wiggle{0%,80%,100%{transform:none}85%{transform:rotate(-4deg)}90%{transform:rotate(4deg)}95%{transform:rotate(-2deg)}}
+  .env.open .flap{transform:rotateX(180deg);z-index:0}
+  .env.open .seal{opacity:0}
+  .env.open .letter{transform:translateY(-70px)}
+  .hint{display:inline-block;font:600 13px Fredoka,sans-serif;color:#d94d7f;background:var(--pink2);padding:6px 14px;border-radius:999px}
+  </style>
+  <section class="card" id="s4">
+    <span class="tag">one last thing</span>
+    <h2>something for you...</h2>
+    <p>Kayaknya ada sesuatu yang dari tadi nunggu buat dibuka.</p>
+    <button type="button" class="env" id="env" aria-label="Open the envelope">
+      <span class="back"></span><span class="letter">for Sherryn ♡</span><span class="front"></span><span class="flap"></span><span class="seal">💌</span>
+    </button>
+    <div class="hint">tap the envelope to open</div>
+  </section>
+
+  <style>
+  .letterpaper{position:relative;margin:18px 0 22px;padding:44px 20px 22px;border-radius:16px;text-align:left;background:var(--paper);border:1.5px solid var(--line);box-shadow:inset 3px 0 0 #ffd0df}
+  .letterpaper p{color:#3a3640;font-size:16px;line-height:1.75;margin:0 0 14px;opacity:0;transform:translateY(8px);transition:.5s}
+  .letterpaper.show p{opacity:1;transform:none}
+  .stamp{position:absolute;top:-22px;right:12px;width:58px;height:68px;padding:5px;background:#fff;border:2px dashed #e5d9c8;border-radius:4px;transform:rotate(6deg);box-shadow:0 4px 10px rgba(0,0,0,.12)}
+  .stamp div{height:100%;border-radius:2px;display:grid;place-items:center;background:linear-gradient(#2a2a2a 33%,#dd0000 33% 66%,#ffce00 66%);color:#fff;font-size:22px}
+  .sign{font:700 26px Caveat,cursive!important;color:var(--pink)!important;margin-bottom:0!important}
+  </style>
+  <section class="card" id="s5">
+    <span class="tag">a letter from me to you</span>
+    <h2>for you, Sherryn ♡</h2>
+    <div class="letterpaper" id="letter">
+      <div class="stamp" aria-hidden="true"><div>♡</div></div>
+      <p>hai serrr!! i have something for u, semoga bisa kepake yaa disana hehe.</p>
+      <p>i hope lu disana bisa belajar dengan baik buat ngejar semua mimpi-mimpi lu. jangan lupa jaga diri, jaga kesehatan, n jaga semuanya yaa (Jerman stay safe!!).</p>
+      <p>semoga lu bisa dapet banyak pengalaman baru, ketemu orang-orang baik, dan semua hal yang lu pengenin pelan-pelan bisa tercapai.</p>
+      <p>oiya, klo udh disana jangan sampe lupain gua yak, walaupun lu pasti bakal punya banyak temen baru sii WKWKWK. jangan jadi asing yaa, sesekali kabarin gua.</p>
+      <p>good luck for your new journey, Sherryn!! enjoy your time in Germany, take care of yourself, and see u again!! ❤️</p>
+      <p class="sign">— from me, obviously ♡</p>
+    </div>
+    <button type="button" class="btn pink" id="go5">one last click ♡</button>
+  </section>
+
+  <style>
+  .visa{position:relative;width:200px;height:200px;margin:6px auto 18px;border-radius:50%;border:4px double #d94d7f;color:#d94d7f;display:grid;place-items:center;transform:rotate(-10deg);animation:stampin .5s cubic-bezier(.2,1.6,.4,1) .2s both}
+  .visa::before{content:"";position:absolute;inset:10px;border-radius:50%;border:2px dashed rgba(217,77,127,.5)}
+  .visa div{font:700 14px/1.2 Fredoka,sans-serif;text-align:center}
+  .visa b{display:block;font-size:30px;line-height:1.05;margin:4px 0}
+  @keyframes stampin{from{transform:rotate(-10deg) scale(2.2);opacity:0}}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 22px}
+  .tapnote{font:600 13px Fredoka,sans-serif;color:var(--muted);margin:10px 0 18px}
+  #s6{cursor:pointer}
+  .pills span{background:#f3f0f8;font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px}
+  </style>
+  <section class="card" id="s6">
+    <div class="visa" aria-hidden="true"><div>APPROVED ♡<b>Germany<br>era 🇩🇪</b>see you again</div></div>
+    <span class="tag">that's all, bestie</span>
+    <h1>see you again!</h1>
+    <p>Jangan lupa sama gua ya, Ser.<br>Gua tunggu cerita-cerita lu dari Jerman.<br>Have the best time there.<br>Stay safe always!!</p>
+    <div class="pills"><span>miss u already</span><span>Germany era 🇩🇪</span><span>don't be a stranger</span></div>
+    <button type="button" class="btn pink" id="boom">more confetti! 🎉</button>
+    <div class="tapnote" id="tapnote">tap di mana aja buat konfeti ✨</div>
+    <button type="button" class="btn ghost" id="again">replay from start ↺</button>
+    <p class="note">made with ♡, just for Sherryn</p>
+  </section>
+</main>
+
+<style>
+.conf{position:fixed;top:-12px;width:9px;height:13px;border-radius:2px;pointer-events:none;z-index:99;animation:fall linear forwards}
+.pop{position:fixed;width:9px;height:9px;border-radius:2px;pointer-events:none;z-index:99;animation:pop 1.4s cubic-bezier(.2,.7,.4,1) forwards}
+@keyframes pop{60%{opacity:1}to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+@keyframes fall{to{transform:translate(var(--x),105vh) rotate(var(--r));opacity:.2}}
+</style>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const rnd = (a, b) => a + Math.random() * (b - a);
+
+  // background stars
+  const sky = $('sky');
+  for (let i = 0; i < 70; i++) {
+    const s = document.createElement('i');
+    s.style.cssText = `left:${rnd(0,100)}%;top:${rnd(0,100)}%;animation-delay:${rnd(0,3)}s;transform:scale(${rnd(.5,1.6)})`;
+    sky.appendChild(s);
+  }
+
+  // steps
+  const plane = $('plane');
+  const go = n => {
+    document.querySelectorAll('.card').forEach(c => c.classList.remove('on'));
+    $('s' + n).classList.add('on');
+    plane.style.left = (6 + (n - 1) / 5 * 86) + '%';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  // confetti
+  const confetti = (count, colors = ['#ff6f9f', '#ffc94d', '#7fb8ff', '#b892ff', '#fff']) => {
+    for (let i = 0; i < count; i++) {
+      const c = document.createElement('div');
+      c.className = 'conf';
+      c.style.cssText = `left:${rnd(0,100)}vw;background:${colors[i % colors.length]};animation-duration:${rnd(1.8,3.2)}s;--x:${rnd(-80,80)}px;--r:${rnd(360,900)}deg`;
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 3400);
+    }
+  };
+
+  // game 1: drifting stars
+  const total = 5, icons = ['⭐', '🌟', '✨', '💫', '⭐'];
+  const spots = [[16,20],[74,22],[46,48],[20,74],[78,70]];
+  let got = 0;
+  const initStars = () => {
+    const arena = $('arena');
+    arena.innerHTML = '';
+    got = 0;
+    $('count').textContent = `0 / ${total} stars collected`;
+    $('go2').disabled = true;
+    $('slots').innerHTML = icons.map(() => '<span>⭐</span>').join('');
+    for (let i = 0; i < 40; i++) {
+      const d = document.createElement('span');
+      d.className = 'dot';
+      d.style.cssText = `left:${rnd(0,100)}%;top:${rnd(0,100)}%`;
+      arena.appendChild(d);
+    }
+    spots.forEach(([x, y], i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'star';
+      b.setAttribute('aria-label', 'Catch star ' + (i + 1));
+      b.textContent = icons[i];
+      b.style.cssText = `left:${x}%;top:${y}%;--d:${rnd(1.6,2.8)}s;--x:${rnd(-30,30)}px;--y:${rnd(-22,22)}px`;
+      b.addEventListener('click', () => {
+        if (b.classList.contains('got')) return;
+        const r = b.getBoundingClientRect(), a = arena.getBoundingClientRect();
+        for (let k = 0; k < 10; k++) {
+          const s = document.createElement('span');
+          s.className = 'spark';
+          const ang = k / 10 * Math.PI * 2;
+          s.style.cssText = `left:${r.left - a.left + r.width/2}px;top:${r.top - a.top + r.height/2}px;--x:${Math.cos(ang)*46}px;--y:${Math.sin(ang)*46}px`;
+          arena.appendChild(s);
+          setTimeout(() => s.remove(), 700);
+        }
+        b.classList.add('got');
+        got++;
+        $('slots').children[got - 1].classList.add('on');
+        $('count').textContent = `${got} / ${total} stars collected`;
+        if (got >= total) {
+          $('count').textContent = '5 / 5 stars collected ✨ yay!';
+          $('go2').disabled = false;
+          confetti(30);
+        }
+      });
+      arena.appendChild(b);
+    });
+  };
+
+  // game 2: wishes on paper planes
+  const wishes = [
+    ['🌷','semoga banyak hal baik nunggu lu di sana'],
+    ['📚','kuliah & belajarnya dilancarin terus, anti pusing-pusing club!'],
+    ['🥨','semoga cepet betah sama makanan & suasana baru di Jerman'],
+    ['🤝','dikelilingi temen-temen yang tulus, asik, dan selalu support lu'],
+    ['🧥','jangan sampe kedinginan di sana, stay warm & sehat selalu!'],
+    ['🚆','urusan transportasi, dokumen, dan administrasi di sana selalu mulus'],
+    ['💡','makin pinter, makin keren, dan semua target studi lu tercapai'],
+    ['💸','rejeki lancar terus biar bisa jajan enak & jalan-jalan keliling Eropa'],
+    ['🌤️','kalau lagi capek atau homesick, semoga selalu ada hal kecil yang bikin lu senyum'],
+    ['🇩🇪','bahasa Jermannya makin lancar jaya, ga kagok lagi pas ngobrol!'],
+    ['☕','ketemu spot nongkrong & kopi favorit buat nemenin nugas'],
+    ['🧭','setiap langkah dan keputusan lu di perantauan selalu dimudahin'],
+    ['😴','tidur tetep cukup meski jadwal kuliah dan tugas lagi padet-padetnya'],
+    ['📸','banyak momen seru yang layak diabadikan (dan diceritain ke gua!)'],
+    ['🛡️','selalu dalam lindungan dan aman ke mana pun lu pergi'],
+    ['🎯','semua mimpi yang udah lu susun dari lama pelan-pelan jadi nyata'],
+    ['🍀','keberuntungan selalu nempel sama lu di saat-saat paling dibutuhin'],
+    ['💪','mental makin kuat, makin mandiri, tapi tetep jadi Sherryn yang asik'],
+    ['✈️','perjalanan berangkatnya aman, nyaman, dan ga ada drama bagasi'],
+    ['🌈','hari-hari beratnya cepet lewat, hari-hari bahagianya awet terus'],
+    ['📱','sinyal dan kuota selalu aman biar ga ilang kabar dari gua WKWK'],
+    ['🎓','lulus tepat waktu dengan hasil yang bikin lu bangga sama diri sendiri'],
+    ['🍫','selalu nemu cokelat atau snack enak pas lagi butuh moodbooster'],
+    ['✨','new chapter, new energy, best version of you!'],
+    ['🫶','inget selalu ada bestie di sini yang doain kesuksesan lu dari jauh']
+  ];
+  let last = 0, sent = 0, busy = false;
+  $('more').addEventListener('click', () => {
+    if (busy) return;
+    busy = true;
+    const box = $('wish');
+    const p = document.createElement('span');
+    p.className = 'paper';
+    p.textContent = '🕊️';
+    box.appendChild(p);
+    setTimeout(() => p.remove(), 1000);
+    box.classList.remove('in');
+    box.classList.add('out');
+    sent++;
+    $('sent').textContent = `${sent} wish${sent > 1 ? 'es' : ''} sent ✈`;
+    setTimeout(() => {
+      let i;
+      do { i = Math.floor(Math.random() * wishes.length); } while (i === last);
+      last = i;
+      $('wic').textContent = wishes[i][0];
+      $('wtx').textContent = wishes[i][1];
+      box.classList.remove('out');
+      void box.offsetWidth;
+      box.classList.add('in');
+      busy = false;
+    }, 500);
+  });
+
+  // envelope
+  const env = $('env');
+  env.addEventListener('click', () => {
+    if (env.classList.contains('open')) return;
+    env.classList.add('open');
+    confetti(35);
+    setTimeout(() => {
+      go(5);
+      const l = $('letter');
+      l.classList.remove('show');
+      [...l.querySelectorAll('p')].forEach((p, i) => p.style.transitionDelay = (0.25 + i * 0.35) + 's');
+      requestAnimationFrame(() => requestAnimationFrame(() => l.classList.add('show')));
+    }, 1300);
+  });
+
+  $('go1').addEventListener('click', () => { go(2); initStars(); });
+  $('go2').addEventListener('click', () => go(3));
+  $('go3').addEventListener('click', () => { env.classList.remove('open'); go(4); });
+  $('go5').addEventListener('click', () => { confetti(60, ['#000000', '#dd0000', '#ffce00', '#ff6f9f', '#ffffff']); go(6); });
+  const flag = ['#000000', '#dd0000', '#ffce00', '#ff6f9f', '#ffffff', '#7fb8ff'];
+  let pops = 0;
+  const burst = (x, y, n = 40) => {
+    for (let i = 0; i < n; i++) {
+      const c = document.createElement('div');
+      c.className = 'pop';
+      const ang = rnd(0, Math.PI * 2), dist = rnd(60, 220);
+      c.style.cssText = `left:${x}px;top:${y}px;background:${flag[i % flag.length]};--x:${Math.cos(ang)*dist}px;--y:${Math.sin(ang)*dist + 120}px;--r:${rnd(200,900)}deg`;
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 1500);
+    }
+  };
+  $('s6').addEventListener('click', e => {
+    if (e.target.id === 'again') return;
+    pops++;
+    if (e.target.id === 'boom') { confetti(80, flag); burst(innerWidth / 2, innerHeight / 2, 60); }
+    else burst(e.clientX, e.clientY);
+    $('tapnote').textContent = pops < 5 ? 'lagi! lagi! ✨' : pops < 15 ? `${pops}x konfeti, gas terus 🎉` : `${pops}x konfeti, Germany era is LOUD 🇩🇪🎉`;
+  });
+  $('again').addEventListener('click', () => { sent = 0; pops = 0; $('tapnote').textContent = 'tap di mana aja buat konfeti ✨'; $('sent').textContent = '0 wishes sent ✈'; go(1); });
+}
+</script>
+</body>
+</html>
